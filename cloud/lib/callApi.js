@@ -27,25 +27,6 @@ const LABELS = {
 
 const restingUntil = {}; // provider -> timestamp (per server instance)
 
-// Admin settings (Parse Config), re-read at most every 30 seconds.
-let settingsCache = { at: 0, value: {} };
-async function getSettings() {
-  if (Date.now() - settingsCache.at < 30000) return settingsCache.value;
-  try {
-    const config = await Parse.Config.get({ useMasterKey: true });
-    settingsCache = {
-      at: Date.now(),
-      value: { pushEnabled: config.get('pushEnabled') !== false, simulateApiFailure: config.get('simulateApiFailure') === true },
-    };
-  } catch {
-    settingsCache = { at: Date.now(), value: { pushEnabled: true, simulateApiFailure: false } };
-  }
-  return settingsCache.value;
-}
-function clearSettingsCache() {
-  settingsCache = { at: 0, value: {} };
-}
-
 class ApiError extends Error {
   constructor(provider, outcome) {
     const label = LABELS[provider] || 'This data';
@@ -151,7 +132,7 @@ async function callApi(provider, url, opts = {}) {
     cacheHit: true,
   });
 
-  if (simulateFailure || (await getSettings()).simulateApiFailure) {
+  if (simulateFailure) {
     await logCall(provider, url, 'simulated', 0, started, false, 'Simulated failure');
     throw new ApiError(provider, 'error');
   }
@@ -207,32 +188,4 @@ async function callApi(provider, url, opts = {}) {
   }
 }
 
-/** POST a JSON body and return the JSON reply (Expo Push). Logged as provider `expo-push`; never cached. */
-async function postJson(provider, url, payload, timeoutMs = 10000) {
-  const started = Date.now();
-  try {
-    let res;
-    if (fakeApis) {
-      res = await withTimeout(fakeApis.respond(url, JSON.stringify(payload)), timeoutMs);
-      if (res.status >= 400) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
-    } else {
-      const r = await withTimeout(
-        Parse.Cloud.httpRequest({
-          method: 'POST',
-          url,
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'User-Agent': USER_AGENT },
-          body: payload,
-        }),
-        timeoutMs,
-      );
-      res = { status: r.status, data: r.data !== undefined && typeof r.data !== 'string' ? r.data : JSON.parse(r.text) };
-    }
-    await logCall(provider, url, 'ok', res.status, started, false);
-    return res.data;
-  } catch (err) {
-    await logCall(provider, url, err.outcome || 'error', err.status, started, false, err.text || err.message);
-    throw err;
-  }
-}
-
-module.exports = { callApi, postJson, getSettings, clearSettingsCache, ApiError, USER_AGENT, LABELS };
+module.exports = { callApi, ApiError, USER_AGENT, LABELS };

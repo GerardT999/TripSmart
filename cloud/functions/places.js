@@ -85,6 +85,24 @@ async function destinationByKey(key) {
   return row;
 }
 
+/**
+ * Wikipedia text is a bonus: if Wikipedia is down or refuses the request, the destination
+ * still loads with the text it already has (forecast, holidays and places keep working).
+ * Only "Simulate API failure" makes it fail, so the error state can be shown on purpose.
+ */
+async function enrichDestinationSafe(row, simulateFailure) {
+  try {
+    return await enrichDestination(row, simulateFailure);
+  } catch (err) {
+    if (simulateFailure || !(err instanceof ApiError)) throw err;
+    if (!row.get('summary')) {
+      row.set({ summary: `${row.get('name')} is a city in ${row.get('country') || 'the world'}.`, fetchedAt: new Date() });
+      await row.save(null, MK);
+    }
+    return row;
+  }
+}
+
 /** Wikipedia intro for a destination. Picks the article that is actually near the city. */
 async function enrichDestination(row, simulateFailure) {
   const name = row.get('name');
@@ -261,7 +279,7 @@ define('searchDestinations', async (request) => {
 define('getFeaturedDestinations', async (request) => {
   await requireUser(request);
   const rows = await new Parse.Query('Destination').containedIn('sourceId', FEATURED).find(MK);
-  const enriched = await Promise.all(rows.map((r) => enrichDestination(r, sim(request))));
+  const enriched = await Promise.all(rows.map((r) => enrichDestinationSafe(r, sim(request))));
   enriched.sort((a, b) => FEATURED.indexOf(a.get('sourceId')) - FEATURED.indexOf(b.get('sourceId')));
   const fetchedAt = enriched.reduce((min, r) => Math.min(min, (r.get('fetchedAt') || new Date()).getTime()), Date.now());
   return { destinations: enriched.map(destOut), fetchedAt: new Date(fetchedAt).toISOString() };
@@ -271,7 +289,7 @@ define('getFeaturedDestinations', async (request) => {
 define('getDestination', async (request) => {
   await requireUser(request);
   const simulateFailure = sim(request);
-  const row = await enrichDestination(await destinationByKey(request.params.id), simulateFailure);
+  const row = await enrichDestinationSafe(await destinationByKey(request.params.id), simulateFailure);
   const year = new Date().getUTCFullYear();
   const [forecast, holidays] = await Promise.all([
     forecastFor(row, simulateFailure).catch(() => null), // the page still works without weather
@@ -328,7 +346,10 @@ define('getAttraction', async (request) => {
   const loc = row.get('location');
   const title = row.get('wikiTitle');
   if (title && !row.get('wikiUrl')) {
-    const res = await callApi('mediawiki', api.wikiUrl(title), { ttlHours: HOURS.wiki, parse: api.parseWiki, simulateFailure: sim(request) });
+    const res = await callApi('mediawiki', api.wikiUrl(title), { ttlHours: HOURS.wiki, parse: api.parseWiki, simulateFailure: sim(request) }).catch((err) => {
+      if (sim(request)) throw err;
+      return { data: null }; // Wikipedia down: show the place without its article
+    });
     const page = res.data;
     if (page && (page.lat == null || !loc || api.distanceKm(page.lat, page.lon, loc.latitude, loc.longitude) < 5)) {
       row.set({ description: page.summary, imageUrl: page.imageUrl, wikiUrl: page.url, fetchedAt: res.fetchedAt });
