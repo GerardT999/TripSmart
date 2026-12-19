@@ -17,6 +17,7 @@ const STYLE: Record<NotificationType, { icon: IconName; tone: Tone }> = {
   itinerary: { icon: 'check-circle', tone: 'teal' },
   trip_reminder: { icon: 'map', tone: 'blue' },
   broadcast: { icon: 'bell', tone: 'blue' },
+  admin: { icon: 'bell', tone: 'neutral' },
 };
 const TONE_BG: Record<Tone, string> = { coral: Colors.coralTint, blue: Colors.watermark, teal: Colors.tealTint, amber: '#FDF3E1', neutral: Colors.watermark };
 const TONE_FG: Record<Tone, string> = { coral: '#B53A26', blue: Colors.passBlue, teal: Colors.tealText, amber: '#8A5A00', neutral: Colors.slate };
@@ -78,7 +79,7 @@ function Group({ items, onOpen, onRespond }: { items: AppNotification[]; onOpen:
   return (
     <Card style={{ padding: 0 }}>
       {items.map((n, i) => {
-        const st = STYLE[n.type];
+        const st = STYLE[n.type] ?? STYLE.admin;
         return (
           <Pressable
             key={n.id}

@@ -123,7 +123,7 @@ export type Member = {
   status: 'invited' | 'accepted' | 'declined';
 };
 
-export type NotificationType = 'trip_reminder' | 'weather' | 'budget' | 'invitation' | 'itinerary' | 'broadcast';
+export type NotificationType = 'trip_reminder' | 'weather' | 'budget' | 'invitation' | 'itinerary' | 'broadcast' | 'admin';
 
 export type AppNotification = {
   id: string;
