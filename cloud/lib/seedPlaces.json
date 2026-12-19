@@ -1,0 +1,369 @@
+{
+  "destinations": [
+    {
+      "id": "lisbon",
+      "name": "Lisbon",
+      "country": "Portugal",
+      "countryCode": "PT",
+      "code": "LIS",
+      "lat": 38.7223,
+      "lon": -9.1393,
+      "summary": "Portugal’s hilly capital on the Tagus river, known for its old tram lines, tiled buildings, viewpoints and seafood."
+    },
+    {
+      "id": "new-york",
+      "name": "New York",
+      "country": "United States",
+      "countryCode": "US",
+      "code": "NYC",
+      "lat": 40.7128,
+      "lon": -74.006,
+      "summary": "The largest US city, with five boroughs, world-class museums, Broadway theaters and Central Park."
+    },
+    {
+      "id": "paris",
+      "name": "Paris",
+      "country": "France",
+      "countryCode": "FR",
+      "code": "PAR",
+      "lat": 48.8566,
+      "lon": 2.3522,
+      "summary": "France’s capital on the Seine, famous for its museums, cafés, architecture and the Eiffel Tower."
+    },
+    {
+      "id": "tokyo",
+      "name": "Tokyo",
+      "country": "Japan",
+      "countryCode": "JP",
+      "code": "TYO",
+      "lat": 35.6762,
+      "lon": 139.6503,
+      "summary": "Japan’s capital, mixing temples and gardens with busy neighborhoods, food markets and modern design."
+    },
+    {
+      "id": "barcelona",
+      "name": "Barcelona",
+      "country": "Spain",
+      "countryCode": "ES",
+      "code": "BCN",
+      "lat": 41.3874,
+      "lon": 2.1686,
+      "summary": "A Mediterranean city in Catalonia known for Gaudí’s buildings, beaches and late-night food."
+    }
+  ],
+  "attractions": [
+    {
+      "id": "sao-jorge",
+      "destinationId": "lisbon",
+      "name": "São Jorge Castle",
+      "category": "History",
+      "indoor": false,
+      "lat": 38.7139,
+      "lon": -9.1335,
+      "durationMin": 90,
+      "interests": [
+        "history",
+        "architecture"
+      ],
+      "description": "Hilltop castle with old walls and wide views over the city and the river."
+    },
+    {
+      "id": "alfama",
+      "destinationId": "lisbon",
+      "name": "Alfama",
+      "category": "Neighborhood",
+      "indoor": false,
+      "lat": 38.7118,
+      "lon": -9.13,
+      "durationMin": 90,
+      "interests": [
+        "history",
+        "food"
+      ],
+      "description": "The oldest district: narrow streets, small squares and fado restaurants."
+    },
+    {
+      "id": "miradouro",
+      "destinationId": "lisbon",
+      "name": "Miradouro da Senhora do Monte",
+      "category": "Viewpoint",
+      "indoor": false,
+      "lat": 38.7193,
+      "lon": -9.1328,
+      "durationMin": 45,
+      "interests": [
+        "nature"
+      ],
+      "description": "One of the highest viewpoints in the city, popular at sunset."
+    },
+    {
+      "id": "gulbenkian",
+      "destinationId": "lisbon",
+      "name": "Gulbenkian Museum",
+      "category": "Museum",
+      "indoor": true,
+      "lat": 38.7372,
+      "lon": -9.1546,
+      "durationMin": 120,
+      "interests": [
+        "art",
+        "museums"
+      ],
+      "description": "Art museum with a large private collection and a garden around it."
+    },
+    {
+      "id": "time-out-market",
+      "destinationId": "lisbon",
+      "name": "Time Out Market",
+      "category": "Food",
+      "indoor": true,
+      "lat": 38.7071,
+      "lon": -9.1458,
+      "durationMin": 60,
+      "interests": [
+        "food"
+      ],
+      "description": "Food hall with stalls from local restaurants under one roof."
+    },
+    {
+      "id": "belem-tower",
+      "destinationId": "lisbon",
+      "name": "Belém Tower",
+      "category": "History",
+      "indoor": false,
+      "lat": 38.6916,
+      "lon": -9.216,
+      "durationMin": 60,
+      "interests": [
+        "history",
+        "architecture"
+      ],
+      "description": "Riverside tower that once guarded the entrance to the harbor."
+    },
+    {
+      "id": "maat",
+      "destinationId": "lisbon",
+      "name": "MAAT Museum",
+      "category": "Museum",
+      "indoor": true,
+      "lat": 38.6957,
+      "lon": -9.1934,
+      "durationMin": 90,
+      "interests": [
+        "art",
+        "museums",
+        "architecture"
+      ],
+      "description": "Museum of art, architecture and technology in a curved riverside building."
+    },
+    {
+      "id": "lx-factory",
+      "destinationId": "lisbon",
+      "name": "LX Factory",
+      "category": "Food",
+      "indoor": true,
+      "lat": 38.7034,
+      "lon": -9.1785,
+      "durationMin": 120,
+      "interests": [
+        "food",
+        "shopping"
+      ],
+      "description": "Former factory complex with shops, cafés and restaurants."
+    },
+    {
+      "id": "jeronimos",
+      "destinationId": "lisbon",
+      "name": "Jerónimos Monastery",
+      "category": "History",
+      "indoor": true,
+      "lat": 38.6979,
+      "lon": -9.2068,
+      "durationMin": 90,
+      "interests": [
+        "history",
+        "architecture"
+      ],
+      "description": "Large monastery with detailed stonework and a quiet cloister."
+    },
+    {
+      "id": "coach-museum",
+      "destinationId": "lisbon",
+      "name": "Coach Museum",
+      "category": "Museum",
+      "indoor": true,
+      "lat": 38.6975,
+      "lon": -9.1983,
+      "durationMin": 60,
+      "interests": [
+        "museums",
+        "history"
+      ],
+      "description": "Collection of royal and ceremonial carriages."
+    },
+    {
+      "id": "oceanario",
+      "destinationId": "lisbon",
+      "name": "Oceanário de Lisboa",
+      "category": "Museum",
+      "indoor": true,
+      "lat": 38.7636,
+      "lon": -9.0937,
+      "durationMin": 120,
+      "interests": [
+        "nature",
+        "museums"
+      ],
+      "description": "Large aquarium built around one central ocean tank."
+    },
+    {
+      "id": "estrela",
+      "destinationId": "lisbon",
+      "name": "Jardim da Estrela",
+      "category": "Nature",
+      "indoor": false,
+      "lat": 38.714,
+      "lon": -9.1595,
+      "durationMin": 60,
+      "interests": [
+        "nature"
+      ],
+      "description": "Shady public garden with a pond and a café."
+    },
+    {
+      "id": "the-met",
+      "destinationId": "new-york",
+      "name": "The Met",
+      "category": "Museum",
+      "indoor": true,
+      "lat": 40.7794,
+      "lon": -73.9632,
+      "durationMin": 150,
+      "interests": [
+        "art",
+        "museums",
+        "history"
+      ],
+      "description": "One of the world’s largest art museums, on the edge of Central Park."
+    },
+    {
+      "id": "central-park",
+      "destinationId": "new-york",
+      "name": "Central Park",
+      "category": "Nature",
+      "indoor": false,
+      "lat": 40.7829,
+      "lon": -73.9654,
+      "durationMin": 90,
+      "interests": [
+        "nature"
+      ],
+      "description": "The city’s big park, with lakes, lawns and walking paths."
+    },
+    {
+      "id": "moma",
+      "destinationId": "new-york",
+      "name": "MoMA",
+      "category": "Museum",
+      "indoor": true,
+      "lat": 40.7614,
+      "lon": -73.9776,
+      "durationMin": 120,
+      "interests": [
+        "art",
+        "museums"
+      ],
+      "description": "Museum of modern and contemporary art in Midtown."
+    },
+    {
+      "id": "brooklyn-bridge",
+      "destinationId": "new-york",
+      "name": "Brooklyn Bridge",
+      "category": "Sight",
+      "indoor": false,
+      "lat": 40.7061,
+      "lon": -73.9969,
+      "durationMin": 60,
+      "interests": [
+        "architecture",
+        "history"
+      ],
+      "description": "Historic bridge with a walkway between Manhattan and Brooklyn."
+    },
+    {
+      "id": "chelsea-market",
+      "destinationId": "new-york",
+      "name": "Chelsea Market",
+      "category": "Food",
+      "indoor": true,
+      "lat": 40.7424,
+      "lon": -74.0061,
+      "durationMin": 60,
+      "interests": [
+        "food",
+        "shopping"
+      ],
+      "description": "Indoor food market in a former factory building."
+    },
+    {
+      "id": "louvre",
+      "destinationId": "paris",
+      "name": "Louvre",
+      "category": "Museum",
+      "indoor": true,
+      "lat": 48.8606,
+      "lon": 2.3376,
+      "durationMin": 180,
+      "interests": [
+        "art",
+        "museums",
+        "history"
+      ],
+      "description": "Former royal palace and one of the world’s most visited museums."
+    },
+    {
+      "id": "eiffel",
+      "destinationId": "paris",
+      "name": "Eiffel Tower",
+      "category": "Sight",
+      "indoor": false,
+      "lat": 48.8584,
+      "lon": 2.2945,
+      "durationMin": 90,
+      "interests": [
+        "architecture"
+      ],
+      "description": "Iron tower with viewing decks over the city."
+    },
+    {
+      "id": "senso-ji",
+      "destinationId": "tokyo",
+      "name": "Sensō-ji",
+      "category": "History",
+      "indoor": false,
+      "lat": 35.7148,
+      "lon": 139.7967,
+      "durationMin": 60,
+      "interests": [
+        "history",
+        "architecture"
+      ],
+      "description": "Old Buddhist temple in Asakusa with a long shopping street in front."
+    },
+    {
+      "id": "sagrada",
+      "destinationId": "barcelona",
+      "name": "Sagrada Família",
+      "category": "Sight",
+      "indoor": true,
+      "lat": 41.4036,
+      "lon": 2.1744,
+      "durationMin": 90,
+      "interests": [
+        "architecture",
+        "history"
+      ],
+      "description": "Gaudí’s basilica, still under construction, with colorful windows inside."
+    }
+  ]
+}

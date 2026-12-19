@@ -1,0 +1,42 @@
+# Secrets — never commit
+# Firebase service account (private key for FCM). google-services.json is public and IS committed.
+*firebase-adminsdk*.json
+service-account*.json
+.env
+.env.*
+!.env.example
+*.pem
+*.p8
+*.p12
+*.key
+*.jks
+*.keystore
+
+# Dependencies
+node_modules/
+
+# Expo / React Native
+.expo/
+dist/
+web-build/
+ios/
+android/
+*.apk
+*.aab
+*.ipa
+
+# Admin (Vite)
+admin/dist/
+
+# Logs and coverage
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+coverage/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+logs/

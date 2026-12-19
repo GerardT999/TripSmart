@@ -1,0 +1,27 @@
+# Second scheduled job. Back4App's free plan schedules 1 Cloud Code job
+# (dailyTripReminders runs there), so this one runs dailyWeatherCheck from GitHub.
+#
+# Setup (once): GitHub repo › Settings › Secrets and variables › Actions › New repository secret
+#   B4A_APP_ID      your Back4App App ID
+#   B4A_MASTER_KEY  your Back4App Master Key (stays in GitHub's encrypted secrets, never in code)
+name: Daily weather check
+on:
+  schedule:
+    - cron: '17 21 * * *' # 21:17 UTC every day (4:17 PM New York in winter)
+  workflow_dispatch: {} # adds a "Run workflow" button for testing
+jobs:
+  weather:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run dailyWeatherCheck on Back4App
+        env:
+          APP_ID: ${{ secrets.B4A_APP_ID }}
+          MASTER_KEY: ${{ secrets.B4A_MASTER_KEY }}
+        run: |
+          status=$(curl -s -o response.json -w '%{http_code}' -X POST \
+            -H "X-Parse-Application-Id: $APP_ID" \
+            -H "X-Parse-Master-Key: $MASTER_KEY" \
+            -H "Content-Type: application/json" -d '{}' \
+            https://parseapi.back4app.com/jobs/dailyWeatherCheck)
+          echo "HTTP $status"; cat response.json; echo
+          test "$status" = "200"
